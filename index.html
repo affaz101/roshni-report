@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="রশ্নি (Roshni) অ্যাপের সম্পূর্ণ অডিট রিপোর্ট, টেকনিক্যাল ইনসাইটস, ১০-স্তরের নিরাপত্তা এবং কাস্টম মার্কেট ভ্যালুয়েশন।">
+    <title>রশ্নি (Roshni) — প্রজেক্ট অডিট ও ইনসাইটস ২০২৬</title>
+
+    <!-- Google Fonts: Noto Sans Bengali & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Security Lock Screen Overlay -->
+    <div id="lock-screen" class="lock-screen-overlay">
+        <div class="lock-card">
+            <div class="lock-icon-wrapper">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+
+            <div class="lock-header">
+                <span class="lock-badge">গোপনীয় অডিট রিপোর্ট</span>
+                <h2>রশ্নি সিকিউরিটি গার্ড</h2>
+                <p>রিপোর্টের গোপনীয় তথ্য দেখতে পাসওয়ার্ড প্রদান করুন</p>
+            </div>
+
+            <form id="lock-form" class="lock-form" onsubmit="return false;">
+                <div class="input-group">
+                    <input type="password" id="lock-pass-input" placeholder="পাসওয়ার্ড লিখুন..." autocomplete="off"
+                        autofocus required>
+                    <button type="button" id="toggle-pass-btn" class="pass-toggle-btn" title="পাসওয়ার্ড দেখুন/লুকান">
+                        <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <div id="lock-error" class="lock-error hidden">ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিয়ে চেষ্টা করুন।</div>
+                <button type="submit" id="unlock-btn" class="btn btn-primary btn-lock-submit">
+                    <span>আনলক করুন</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="lock-footer">
+                <span>রশ্নি প্রজেক্ট অডিট সিকিউরিটি গার্ড ২০২৬</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-bar" class="progress-bar"></div>
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">রশ্নি Audit Insights</span>
+                    <span class="brand-tag">Project Audit 2026</span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <a href="#overview" class="nav-link active">সারসংক্ষেপ</a>
+                <a href="#features" class="nav-link">ফিচারসমূহ</a>
+                <a href="#security" class="nav-link">১০-স্তর নিরাপত্তা</a>
+                <a href="#valuation" class="nav-link">বাজার দর</a>
+                <a href="#verification" class="nav-link">যাচাইকরণ</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="search-toggle" class="btn-icon" title="সার্চ করুন">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay Box -->
+    <div id="search-modal" class="search-modal hidden">
+        <div class="search-box">
+            <input type="text" id="search-input"
+                placeholder="অডিট রিপোর্টের যেকোনো কিছু খুঁজুন (যেমন: নিরাপত্তা, স্বর্ণ, ৪১,১৬০, চিলেকোঠা...)"
+                autofocus>
+            <button id="search-close" class="btn-close">&times;</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="overview" class="hero-section">
+            <div class="container">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span>অফিশিয়াল টেকনিক্যাল অডিট ও ক্লায়েন্ট সামারি</span>
+                </div>
+
+                <h1 class="hero-title">
+                    রশ্নি (<span class="text-accent">Roshni</span>) — লেনদেন ও হিসাব ম্যানেজমেন্ট অ্যাপ
+                </h1>
+
+                <p class="hero-subtitle">
+                    অ্যাপটির কাজের পরিধি, ভেতরের উন্নত স্থাপত্য, ১০-স্তরের সামরিক-গ্রেড নিরাপত্তা ব্যবস্থা এবং
+                    সফটওয়্যার বাজারের বস্তুনিষ্ঠ ডাটা-ভিত্তিক মূল্যমান বিশ্লেষণ।
+                </p>
+
+                <!-- Key Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon code-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-value" data-target="41160">৪১,১৬০</span>
+                            <span class="metric-label">মোট আসল কোড লাইন</span>
+                            <span class="metric-sub">খালি লাইন ও কমেন্ট মুক্ত</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon file-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                                <polyline points="13 2 13 9 20 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-value" data-target="201">২০১টি</span>
+                            <span class="metric-label">সোর্স কোড ফাইল</span>
+                            <span class="metric-sub">Flutter/Dart আর্কিটেকচার</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon time-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-value" data-target="420">৪২০+</span>
+                            <span class="metric-label">উন্নয়ন সময় (ঘণ্টা)</span>
+                            <span class="metric-sub">৭ সপ্তাহ (সপ্তাহে ৬০ ঘণ্টা)</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon security-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-value">১০-স্তর</span>
+                            <span class="metric-label">নিরাপত্তা ব্যবস্থা</span>
+                            <span class="metric-sub">স্টিলথ ও ওয়াইপ মোড সহ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Meta Card -->
+                <div class="audit-meta-card">
+                    <div class="audit-meta-header">
+                        <span class="meta-badge-tag">অডিট মেটাডাটা ও সিস্টেম ইনফো</span>
+                    </div>
+                    <div class="audit-meta-grid">
+                        <div class="meta-item">
+                            <div class="meta-icon icon-emerald">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <div class="meta-content">
+                                <span class="meta-label">অডিটর ও মডেল</span>
+                                <span class="meta-value">Opencode AI Assistant <code
+                                        class="badge-code">mimo-v2.5-free</code></span>
+                            </div>
+                        </div>
+
+                        <div class="meta-item">
+                            <div class="meta-icon icon-amber">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <div class="meta-content">
+                                <span class="meta-label">তারিখ</span>
+                                <span class="meta-value">১৩ আগস্ট, ২০২৬</span>
+                            </div>
+                        </div>
+
+                        <div class="meta-item">
+                            <div class="meta-icon icon-blue">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                            </div>
+                            <div class="meta-content">
+                                <span class="meta-label">প্ল্যাটফর্ম</span>
+                                <span class="meta-value">Flutter <code class="badge-code">Dart ≥3.4.3</code></span>
+                            </div>
+                        </div>
+
+                        <div class="meta-item">
+                            <div class="meta-icon icon-indigo">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M21 19c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14"></path>
+                                    <path d="M21 5v14"></path>
+                                </svg>
+                            </div>
+                            <div class="meta-content">
+                                <span class="meta-label">ফায়ারবেস প্রজেক্ট</span>
+                                <span class="meta-value"><code class="badge-code">roshni-e70e2</code></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Code & Scope -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">বিভাগ ১</div>
+                    <h2 class="section-title">১. কোড ও মোট কাজের পরিধি</h2>
+                    <p class="section-desc">অডিট রিপোর্ট অনুযায়ী প্রজেক্টটিতে ঠিক কতখানি কাজ করা হয়েছে তার এক নজরে
+                        বিস্তৃত সারসংক্ষেপ:</p>
+                </div>
+
+                <div class="card scope-card">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>বিষয় / মডিউল</th>
+                                    <th>আসল তথ্য / সংখ্যা</th>
+                                    <th>বিস্তারিত ব্যাখ্যা ও কাজের ব্যাপ্তি</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong class="text-dark">মোট কোড লাইন</strong></td>
+                                    <td><span class="badge badge-emerald">৪১,১৬০ লাইন</span></td>
+                                    <td>অ্যাপটির আসল কাজ করার কাস্টম কোড (খালি লাইন ও কমেন্ট বাদ দিয়ে)। মোট ফাইল লাইন
+                                        সংখ্যা ৪৬,৩১৪।</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="text-dark">ফাইল সংখ্যা</strong></td>
+                                    <td><span class="badge badge-blue">২০১টি ফাইল</span></td>
+                                    <td>অ্যাপের জন্য সম্পূর্ণ শূন্য থেকে তৈরি সোর্স কোড (<code>.dart</code>) ফাইল।</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="text-dark">কাজের সময়</strong></td>
+                                    <td><span class="badge badge-amber">৪২০+ ঘণ্টা</span></td>
+                                    <td>মোট ৭ সপ্তাহ নিবিড় শ্রম (সপ্তাহে ৬ দিন, প্রতিদিন প্রায় ১০ ঘণ্টা করে বিশেষজ্ঞ
+                                        কোডিং)।</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="text-dark">মূল বিভাগ</strong></td>
+                                    <td><span class="badge badge-indigo">৮টি মূল ফিচার</span></td>
+                                    <td>ড্যাশবোর্ড, লেনদেন, মানুষ, রিপোর্ট, প্রোফাইল, সেটিংস, শুরু, এবং চিলেকোঠা।</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="text-dark">ভেতরের গেম</strong></td>
+                                    <td><span class="badge badge-purple">৯টি গেম</span></td>
+                                    <td>চিলেকোঠার ভেতরে ৯টি রিয়েল রেট্রো ভিডিও গেম (Snake, Tetris, Race, ইত্যাদি)।</td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="text-dark">দ্বিমুখী ভাষা (Localization)</strong></td>
+                                    <td><span class="badge badge-teal">২০০+ লেখা</span></td>
+                                    <td>সম্পূর্ণ বাংলা ও ইংরেজি ভাষায় মুহূর্তে সুইচ করে ব্যবহারের সুবিন্যস্ত
+                                        আন্তর্জাতিকীকরণ।</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Features -->
+        <section id="features" class="section bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">বিভাগ ২</div>
+                    <h2 class="section-title">২. অ্যাপের ভেতরে ঠিক কী কী তৈরি করা হয়েছে</h2>
+                    <p class="section-desc">ব্যবসায়ীদের দৈনন্দিন ক্যাশ ও অলংকার লেনদেন সহজ ও নিখুঁত করার জন্য নির্মিত
+                        ফিচারসমূহ:</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature Card 1 -->
+                    <div class="feature-card">
+                        <div class="feature-header">
+                            <div class="feature-icon bg-emerald-light text-emerald">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                            </div>
+                            <h3>১. ড্যাশবোর্ড (Dashboard)</h3>
+                        </div>
+                        <ul class="feature-list">
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>টাকা ও স্বর্ণের মূলধন:</strong> ক্যাশ টাকা এবং স্বর্ণের মোট বাজারমূল্যের
+                                    সামগ্রিক ও তাৎক্ষণিক রিয়েল-টাইম হিসাব।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>স্বর্ণের ক্যারেট ভাগ:</strong> ২৪K, ২২K, ২১K, ১৮K ক্যারেট ও গ্রাম অনুযায়ী
+                                    সুনির্দিষ্ট পৃথকীকরণ।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>দেনা-পাওনার সামগ্রিক চিত্র:</strong> কার কাছে কত টাকা/স্বর্ণ পাওয়া যাবে
+                                    এবং কাকে কত পরিশোধ করতে হবে।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>সাম্প্রতিক লেনদেন ইতিহাস:</strong> শেষ ১০ থেকে ৫০টি লেনদেন ড্যাশবোর্ডে এক
+                                    ক্লিকেই এক নজরে দেখার সুবিধা।</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="feature-card">
+                        <div class="feature-header">
+                            <div class="feature-icon bg-amber-light text-amber">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <h3>২. টাকা ও স্বর্ণের হিসাব (Ledgers)</h3>
+                        </div>
+                        <ul class="feature-list">
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>নগদ (Cash) লেনদেন:</strong> টাকার পরিমাণ, দেনা/পাওনার ধরন এবং নির্দিষ্ট
+                                    ব্যক্তি নির্বাচন।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>স্বর্ণ (Gold) লেনদেন:</strong> ক্যারেট (Karat), সুনির্দিষ্ট ওজন (Gram),
+                                    আনুমানিক দাম ও লেজার উৎস।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>দাম রূপান্তর (Converter):</strong> স্বর্ণের ওজন ও ক্যারেট থেকে চলতি নগদ
+                                    টাকায় স্বয়ংক্রিয় নিখুঁত ক্যালকুলেশন।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>স্মার্ট সার্চ ও ফিল্টারিং:</strong> নির্দিষ্ট তারিখ, লেনদেনের ধরন ও
+                                    ব্যক্তির নাম দিয়ে মুহূর্তেই তথ্য অনুসন্ধান।</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="feature-card">
+                        <div class="feature-header">
+                            <div class="feature-icon bg-blue-light text-blue">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3>৩. কাস্টমার ও লোকজনের হিসাব</h3>
+                        </div>
+                        <ul class="feature-list">
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>চারটি ক্যাটাগরি ভাগ:</strong> 'সবাই', 'দেনাদার', 'পাওনাদার' এবং যাদের
+                                    হিসাব শেষ ('সেটেলড')।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>ব্যক্তিগত পূর্ণাঙ্গ প্রোফাইল:</strong> নাম, ফোন নম্বর, ঠিকানা ও ছবি
+                                    সম্বলিত কাস্টম পার্টি লেজার।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>স্মার্ট ডিলিট নিরাপত্তা:</strong> ভুলবশত বা অসাবধানতায় ডিলিট করলেও তথ্য
+                                    হারিয়ে যায় না, সেফ রিকভারিতে জমা থাকে।</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature Card 4 -->
+                    <div class="feature-card">
+                        <div class="feature-header">
+                            <div class="feature-icon bg-indigo-light text-indigo">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                            </div>
+                            <h3>৪. অটোমেটিক রিপোর্ট তৈরি (Reports)</h3>
+                        </div>
+                        <ul class="feature-list">
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>৫টি বিশেষ প্রফেশনাল রিপোর্ট:</strong> লেনদেন রিপোর্ট, মানুষের রিপোর্ট,
+                                    বকেয়া সময় রিপোর্ট, লেনদেনের পরিমাণ ও ফান্ড ফ্লো।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>PDF ও Excel ফাইল এক্সপোর্ট:</strong> এক ক্লিকেই আন্তর্জাতিক মানের
+                                    প্রাতিষ্ঠানিক <strong>PDF</strong> এবং <strong>Excel (XLSX)</strong> ফরম্যাট
+                                    এক্সপোর্ট।</span>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <span><strong>সহজ শেয়ারিং:</strong> তৈরি করা রিপোর্ট হোয়াটসঅ্যাপ বা ইমেইলে সরাসরি
+                                    ক্লায়েন্ট বা পার্টনারদের পাঠানোর সুবিধা।</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Security Matrix -->
+        <section id="security" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">বিভাগ ৩</div>
+                    <h2 class="section-title">৩. ১০ স্তরের বিশেষ নিরাপত্তা ব্যবস্থা (Military-Grade Security Matrix)
+                    </h2>
+                    <p class="section-desc">ব্যবসার স্পর্শকাতর ও অত্যন্ত গোপনীয় তথ্য সুরক্ষিত রাখতে অ্যাপটিতে ১০টি
+                        স্বতন্ত্র নিরাপত্তা বলয় সংযোজিত হয়েছে:</p>
+                </div>
+
+                <div class="security-grid">
+                    <div class="security-card">
+                        <div class="sec-number">01</div>
+                        <div class="sec-content">
+                            <h4>১. ডিভাইস চেক (Device Guard)</h4>
+                            <p>ফোন রুটেড (Rooted) হলে বা কোনো অনিরাপদ ভার্চুয়াল এমুলেটরে চালানো হলে নিরাপত্তা নিশ্চিত
+                                করতে অ্যাপটি চালুই হবে না।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card">
+                        <div class="sec-number">02</div>
+                        <div class="sec-content">
+                            <h4>২. প্যাটার্ন লক (Pattern Lock)</h4>
+                            <p>৯-ডটের ৩টি ভিন্ন প্যাটার্ন মোড: (১) সাধারণ আনলক, (২) বিপদ মোড এবং (৩) অনাকাঙ্ক্ষিত জরুরি
+                                অবস্থায় ডাটা মোছার মোড।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card">
+                        <div class="sec-number">03</div>
+                        <div class="sec-content">
+                            <h4>৩. ফিঙ্গারপ্রিন্ট আনলক (Biometric)</h4>
+                            <p>ডিভাইসের ফিঙ্গারপ্রিন্ট সেন্সর বা ফেস আইডি বায়োমেট্রিক ব্যবহারের মাধ্যমে দ্রুত ও নিরাপদ
+                                আনলকিং ব্যবস্থা।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card">
+                        <div class="sec-number">04</div>
+                        <div class="sec-content">
+                            <h4>৪. স্ক্রিনশট বন্ধ (Screen Shield)</h4>
+                            <p>অ্যাপের ভেতরে স্ক্রিনশট বা স্ক্রিন রেকর্ড সম্পূর্ণ অবরুদ্ধ এবং ব্যাকগ্রাউন্ড রিসেন্ট
+                                অ্যাপসে গোপন তথ্য দেখা যায় না (Blur Screen)।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card highlighted-sec">
+                        <div class="sec-number">05</div>
+                        <div class="sec-content">
+                            <h4>৫. চিলেকোঠা মোড (Stealth Game Mask)</h4>
+                            <p>অ্যাপটিকে বাইরে থেকে একটি আসল গেম হিসেবে ছদ্মবেশে লুকিয়ে রাখার সুবিধা। এর ভেতরে ৯টি আসল
+                                খেলার যোগ্য রেট্রো গেম অন্তর্ভুক্ত!</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card highlighted-sec">
+                        <div class="sec-number">06</div>
+                        <div class="sec-content">
+                            <h4>৬. আইকন ও নাম পরিবর্তন (App Disguise)</h4>
+                            <p>চিলেকোঠা বা গোপন মোড অন করলে ডিভাইসে অ্যাপের নাম বদলে <strong>"BRICK90'S"</strong> এবং
+                                গেম আইকন রূপ ধারণ করে।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card danger-sec">
+                        <div class="sec-number">07</div>
+                        <div class="sec-content">
+                            <h4>৭. বিপদ মোড (Danger Mock Data)</h4>
+                            <p>অনাকাঙ্ক্ষিত চাপের মুখে বিপদের প্যাটার্ন আঁকলে আসল হিসাব সম্পূর্ণ আড়াল করে ভুয়া ৯০,০০০
+                                টাকা ও ১৬.৫ গ্রাম স্বর্ণ দেখাবে।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card danger-sec">
+                        <div class="sec-number">08</div>
+                        <div class="sec-content">
+                            <h4>৮. ডাটা মোছার সুবিধা (Wipe Mode)</h4>
+                            <p>চরম জরুরি অবস্থায় বিশেষ প্যাটার্ন আঁকলে অ্যাপের সংবেদনশীল সব গোপন ডাটা মুহূর্তের মধ্যে
+                                চিরতরে মুছে যাবে।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card">
+                        <div class="sec-number">09</div>
+                        <div class="sec-content">
+                            <h4>৯. মাস্টার আনলক কী (12 Recovery Keys)</h4>
+                            <p>প্যাটার্ন ভুলে গেলে বা বায়োমেট্রিক কাজ না করলে ১২টি এনক্রিপ্টেড গোপন রিকভারি কোড দিয়ে
+                                লক খোলার জরুরি উদ্ধার ব্যবস্থা।</p>
+                        </div>
+                    </div>
+
+                    <div class="security-card">
+                        <div class="sec-number">10</div>
+                        <div class="sec-content">
+                            <h4>১০. অনুমোদিত লগইন (Whitelist Auth)</h4>
+                            <p>শুধু পূর্ব-অনুমোদিত সুনির্দিষ্ট ইমেইল বা ফোন নম্বর ছাড়া ব্যাকএন্ড ডাটাবেসে অন্য কারো
+                                প্রবেশাধিকার সম্পূর্ণ নিষিদ্ধ।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Valuation & Market Grade -->
+        <section id="valuation" class="section bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">বিভাগ ৪</div>
+                    <h2 class="section-title">৪. সফটওয়্যার বাজারে প্রজেক্টের গ্রেড ও উন্নয়ন ব্যয় বিশ্লেষণ</h2>
+                    <p class="section-desc">অডিট রিপোর্টের ডাটা ও বাংলাদেশের কাস্টম সফটওয়্যার শিল্পের স্ট্যান্ডার্ড
+                        বেঞ্চমার্ক অনুযায়ী সঠিক বাজার দর তুলনা:</p>
+                </div>
+
+                <!-- 4.1 Grade Comparison Table -->
+                <div class="valuation-block">
+                    <h3 class="block-title">৪.১ প্রজেক্টের গ্রেড অনুযায়ী বাজারের তুলনা ও 'রশ্নি' অ্যাপের অবস্থান</h3>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="custom-table grade-table">
+                                <thead>
+                                    <tr>
+                                        <th>প্রজেক্টের গ্রেড ও ধরন</th>
+                                        <th>সোর্স কোডের পরিমাণ</th>
+                                        <th>ভেতরের সিকিউরিটি ও ফিচারসমূহ</th>
+                                        <th>বাংলাদেশের কাস্টম বাজার দর (BDT)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="grade-row-1">
+                                        <td><strong>গ্রেড-১: তৈরি টেমপ্লেট অ্যাপ</strong><br><small
+                                                class="text-muted">(Ready Template App)</small></td>
+                                        <td>১,০০০ – ৩,০০০ লাইন</td>
+                                        <td>রেডিমেড প্রাক-নির্মিত কোড; কাস্টম আর্কিটেকচার, সিকিউরিটি বা এক্সপোর্টার থাকে
+                                            না।</td>
+                                        <td>১৫,০০০ – ৩০,০০০ টাকা</td>
+                                    </tr>
+                                    <tr class="grade-row-2">
+                                        <td><strong>গ্রেড-২: সাধারণ কাস্টম অ্যাপ</strong><br><small
+                                                class="text-muted">(Medium Custom App)</small></td>
+                                        <td>৫,০০০ – ১২,০০০ লাইন</td>
+                                        <td>মৌলিক ক্যাশ হিসাব, অনলাইন সিঙ্ক ও ১-২টি সাধারণ মৌলিক সিকিউরিটি ফিচার।</td>
+                                        <td>৫০,০০০ – ৮০,০০০ টাকা</td>
+                                    </tr>
+                                    <tr class="grade-row-3 roshni-highlight">
+                                        <td>
+                                            <div class="active-badge">বর্তমান অবস্থান</div>
+                                            <strong>গ্রেড-৩: প্রিমিয়াম কাস্টম প্রজেক্ট</strong><br>
+                                            <span class="text-emerald"><strong>('রশ্নি' অ্যাপের প্রকৃত
+                                                    ক্যাটাগরি)</strong></span>
+                                        </td>
+                                        <td>
+                                            <strong class="text-emerald">৪১,১৬০ লাইন আসল কোড</strong><br>
+                                            <small>(২০১টি সোর্স ফাইল, ৪২০+ ঘণ্টা শ্রম)</small>
+                                        </td>
+                                        <td>
+                                            ক্যাশ ও স্বর্ণের ডাবল-লেজার, ৫ ধরনের কাস্টম PDF/Excel এক্সপোর্ট, ১০ স্তরের
+                                            উচ্চ নিরাপত্তা এবং ৯টি গেম সহ চিলেকোঠা মোড।
+                                        </td>
+                                        <td>
+                                            <div class="price-box">
+                                                <div class="price-main"><strong>স্বতন্ত্র কাস্টম বিশেষজ্ঞ: ১,২০,০০০ –
+                                                        ১,৫০,০০০ টাকা</strong></div>
+                                                <div class="price-sub">(সাধারণ এজেন্সি টিম দর: ৩,৫০,০০০ – ৬,০০,০০০ টাকা)
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="callout-box">
+                        <div class="callout-icon">💡</div>
+                        <div class="callout-text">
+                            <strong>মূল পর্যবেক্ষণ:</strong> এই বস্তুনিষ্ঠ তুলনা থেকে স্পষ্ট প্রমাণিত হয় যে 'রশ্নি'
+                            কোনো টেমপ্লেট বা হালকা গ্রেড-১ প্রজেক্ট নয়। এটি সম্পূর্ণ শূন্য (Scratch) থেকে তৈরি শীর্ষ
+                            <strong>গ্রেড-৩ ক্যাটাগরির প্রিমিয়াম কাস্টম প্রজেক্ট</strong>।
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.2 Team Costs Breakdown -->
+                <div class="valuation-block">
+                    <h3 class="block-title">৪.২ স্পেসিফিকেশন অনুযায়ী বিভিন্ন মাধ্যম ও টিমের উন্নয়ন খরচ বিশ্লেষণ</h3>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="custom-table team-table">
+                                <thead>
+                                    <tr>
+                                        <th>ডেভেলপমেন্ট মাধ্যম / টিমের ধরন</th>
+                                        <th>আনুমানিক সময়সীমা</th>
+                                        <th>বাংলাদেশের বাজারে কাস্টম খরচ (BDT)</th>
+                                        <th>কাজের ধরন ও প্রাতিষ্ঠানিক বিবরণ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>ছোট/মাঝারি সফটওয়্যার এজেন্সি</strong><br><small
+                                                class="text-muted">(Agency Team)</small></td>
+                                        <td>৩ - ৫ মাস</td>
+                                        <td><strong>৩,৫০,০০০ - ৬,০০,০০০ টাকা</strong></td>
+                                        <td>অফিসিয়াল প্রাতিষ্ঠানিক সেটআপ, বড় টিম ওভারহেড, ডিজাইন, QA টেস্টিং ও সাপোর্ট
+                                            মান্থলি ফি।</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>সিনিয়র ডেভেলপার টিম</strong><br><small class="text-muted">(Senior
+                                                Developer Team)</small></td>
+                                        <td>২ - ৪ মাস</td>
+                                        <td><strong>২,৫০,০০০ - ৪,৫০,০০০ টাকা</strong></td>
+                                        <td>অভিজ্ঞ ডেভেলপারদের দল দ্বারা কাস্টম বিজনেস লজিক ও সিকিউরিটি লেয়ার নির্মাণের
+                                            খরচ।</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>প্রফেশনাল ফ্রিল্যান্সার গ্রুপ</strong><br><small
+                                                class="text-muted">(Freelance Team)</small></td>
+                                        <td>২ - ৪ মাস</td>
+                                        <td><strong>১,৮০,০০০ - ৩,০০,০০০ টাকা</strong></td>
+                                        <td>একাধিক স্বতন্ত্র ফ্রিল্যান্সার দিয়ে আলাদা ফিচার তৈরি করে পরবর্তীতে একত্রিত
+                                            করার খরচ।</td>
+                                    </tr>
+                                    <tr class="roshni-highlight">
+                                        <td>
+                                            <div class="active-badge">রশ্নি ডেভেলপমেন্ট মোড</div>
+                                            <strong>স্বতন্ত্র সোলো প্রফেশনাল</strong><br><small
+                                                class="text-emerald">(Solo Specialist - একাকী উন্নয়ন)</small>
+                                        </td>
+                                        <td><strong>৪ - ৭ মাস</strong></td>
+                                        <td>
+                                            <span class="price-highlight">১,২০,০০০ - ১,৫০,০০০ টাকা</span>
+                                        </td>
+                                        <td>
+                                            <strong>একক বিশেষজ্ঞ ডেভেলপার দ্বারা সম্পূর্ণ প্রজেক্ট নিজের মতো এনক্রিপ্ট ও
+                                                তৈরি করার সাশ্রয়ী কাস্টম দর।</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>সাধারণ তৈরি টেমপ্লেট</strong><br><small
+                                                class="text-muted">(Ready-made Template)</small></td>
+                                        <td>১ - ২ দিন</td>
+                                        <td>১৫,০০০ - ৩০,০০০ টাকা</td>
+                                        <td>পূর্বে তৈরি সাধারণ অ্যাপ, কোনো কাস্টম লজিক, এনক্রিপশন বা সিকিউরিটি থাকে না।
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.3 Feature-wise Cost Table -->
+                <div class="valuation-block">
+                    <h3 class="block-title">৪.৩ ফিচার-ভিত্তিক কাজের অনুমিত কাস্টম মূল্যমান</h3>
+
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="custom-table feature-cost-table">
+                                <thead>
+                                    <tr>
+                                        <th>প্রজেক্টের প্রধান ফিচার ও প্রযুক্তিগত মডিউল</th>
+                                        <th>সাধারণ কাস্টম বাজারে আনুমানিক মূল্যমান (BDT)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>১. মূল লেনদেন ও হিসাব সিস্টেম</strong><br><small
+                                                class="text-muted">(নগদ ও স্বর্ণের ডাবল-লেজার, কাস্টমার ট্র্যাকিং, গোল্ড
+                                                কনভার্টার)</small></td>
+                                        <td><strong>৩৫,০০০ - ৪৫,০০০ টাকা</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>২. ১০ স্তরের নিরাপত্তা ব্যবস্থা</strong><br><small
+                                                class="text-muted">(প্যাটার্ন, বায়োমেট্রিক, রুট চেক, স্ক্রিন শিল্ড,
+                                                ওয়াইপ ও বিপদের ভুয়া ডাটা)</small></td>
+                                        <td><strong>২৫,০০০ - ৩৫,০০০ টাকা</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>৩. চিলেকোঠা মোড (Stealth Game Mask)</strong><br><small
+                                                class="text-muted">(গেম ডিসগাইজ + ৯টি সম্পূর্ণ রিয়েল রেট্রো ভিডিও
+                                                গেম)</small></td>
+                                        <td><strong>২৫,০০০ - ৩৫,০০০ টাকা</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>৪. কাস্টম রিপোর্ট তৈরি ও এক্সপোর্টার</strong><br><small
+                                                class="text-muted">(৫ ধরনের প্রাতিষ্ঠানিক PDF ও Excel ফাইল
+                                                জেনারেটর)</small></td>
+                                        <td><strong>১৫,০০০ - ২০,০০০ টাকা</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>৫. UI/UX ডিজাইন, বাই-লিঙ্গুয়াল ও ফায়ারবেস
+                                                ব্যাকএন্ড</strong><br><small class="text-muted">(বাংলা-ইংরেজি মোড,
+                                                ফায়ারবেস এনক্রিপ্টেড ডাটাবেস ও অফলাইন সিঙ্ক)</small></td>
+                                        <td><strong>১৫,০০০ - ২০,০০০ টাকা</strong></td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>মোট আনুমানিক কাস্টম মূল্যমান (Total Custom Benchmark
+                                                Valuation)</strong></td>
+                                        <td><span class="total-price-tag">১,২০,০০০ - ১,৫০,০০০ টাকা</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verification Prompt Copy Box -->
+        <section id="verification" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">বিভাগ ৫</div>
+                    <h2 class="section-title">৫. তথ্যভিত্তিক নিরপেক্ষ যাচাইয়ের সহজ কপি-পেস্ট মেসেজ</h2>
+                    <p class="section-desc">যেকোনো নিরপেক্ষ সফটওয়্যার এক্সপার্ট, সিনিয়র ডেভেলপার বা AI-এর কাছ থেকে এই
+                        রিপোর্টের যৌক্তিকতা যাচাই করতে নিচের টেক্সটটি কপি করে পাঠান:</p>
+                </div>
+
+                <div class="copy-card glass-card">
+                    <div class="copy-card-header">
+                        <div class="copy-card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                </path>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            </svg>
+                            <span>যাচাই করার প্রস্তুত মেসেজ (Copy & Paste Message)</span>
+                        </div>
+                        <button id="copy-btn" class="btn btn-primary btn-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="copy-btn-text">কপি করুন</span>
+                        </button>
+                    </div>
+
+                    <div class="copy-card-body">
+                        <pre
+                            id="prompt-text">"আসসালামু আলাইকুম। আমি একটি সম্পূর্ণ কাস্টম মোবাইল অ্যাপের সোর্স কোড অডিট ডাটা দেখে এর স্বাভাবিক বাজার দর কেমন হওয়া উচিত তা জানতে চাই।
+
+**অ্যাপটির আসল কাজের বিবরণ ও অডিট ডাটা:**
+- **কোডের পরিমাণ:** ২০১টি ফাইল, ৪১,১৬০ লাইন আসল কাস্টম কোড (Dart/Flutter)।
+- **কাজের সময়:** ৪২০+ ঘণ্টা (৭ সপ্তাহ)।
+- **হিসাবের সুবিধা:** নগদ টাকা (BDT) ও স্বর্ণের (ওজন/ক্যারেট) আলাদা লেজার হিসাব, দাম রূপান্তর এবং কাস্টম ড্যাশবোর্ড।
+- **রিপোর্ট:** ৫ ধরনের PDF ও Excel ফাইল তৈরি ও শেয়ার করার অপশন।
+- **১০ স্তরের সিকিউরিটি:** ফিঙ্গারপ্রিন্ট লক, স্ক্রিনশট বন্ধ, ভুয়া হিসাব দেখানো এবং ডাটা মুছে ফেলার মোড।
+- **চিলেকোঠা গেম মোড:** অ্যাপটি বাইরে থেকে ৯টি গেমের একটি গেম হিসেবে লুকিয়ে থাকে, নাম ও আইকন বদলে যায়।
+- **ব্যাকএন্ড:** ফায়ারবেস ডাটাবেস (৭টি সেকশন) এবং ইন্টারনেট না থাকলেও কাজ করার সুবিধা।
+
+অডিটের এই ৪১,০০০+ লাইন কোড এবং ১০ স্তরের সিকিউরিটি দেখে একজন প্রফেশনাল ডেভেলপার দিয়ে এ ধরনের কাস্টম অ্যাপ বানাতে বাংলাদেশে স্বাভাবিক বাজার দর কেমন হওয়া উচিত? আপনার নিরপেক্ষ মতামত জানান।"</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Auditor Sign-off & Conclusion -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="conclusion-card">
+                    <div class="conclusion-badge">অডিটরের শেষ মন্তব্য</div>
+                    <h2>৬. উপসংহার</h2>
+                    <p class="conclusion-text">
+                        রশ্নি (Roshni) একটি <strong>প্রিমিয়াম ও অত্যন্ত উচ্চমানের কাস্টম প্রজেক্ট</strong>। এর
+                        ১০-স্তরের মিলিটারি-গ্রেড নিরাপত্তা ব্যবস্থা, চিলেকোঠা গেম মোড ডিসগাইজ, এবং ফরেনসিক ডাটা ওয়াইপ —
+                        এগুলো বাংলাদেশের সাধারণ লেনদেন অ্যাপগুলোতে বিরল। অ্যাপটির প্রতিটি মডিউল ও ফিচার অত্যন্ত নিখুঁত
+                        পরিকল্পনা ও দক্ষতার সাথে বাস্তবায়িত। এটি দেশের অলংকার ও ক্যাশ ব্যবসায়ীদের জন্য একটি ব্যতিক্রমী
+                        নিরাপদ ও যুগোপযোগী সমাধান।
+                    </p>
+
+                    <div class="auditor-stamp">
+                        <div class="stamp-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stamp-details">
+                            <span class="stamp-title">অডিট সফলভাবে সম্পাদিত ও সার্টিফাইড</span>
+                            <span class="stamp-name">Opencode AI Assistant</span>
+                            <span class="stamp-model">Model ID: <code>opencode/mimo-v2.5-free</code></span>
+                            <span class="stamp-date">তারিখ: ১৩ আগস্ট, ২০২৬</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <p>© ২০২৬ রশ্নি (Roshni) । সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">মেসেজটি সফলভাবে কপি হয়েছে!</div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
